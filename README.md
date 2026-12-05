@@ -4,6 +4,12 @@
 
 A modern, responsive, and customizable subscription page template for **3x-ui** panels.
 
+## 📸 Preview
+
+<p align="center">
+  <img src="assets/screenshot.png" width="720" alt="Subscription page template preview">
+</p>
+
 ## ✨ Features
 
 * Circular traffic usage indicator
@@ -24,6 +30,7 @@ A modern, responsive, and customizable subscription page template for **3x-ui** 
 ├── sub.html           (Main template file - must be named sub.html)
 ├── config.json        (Configuration file)
 ├── install.sh         (One-line installer)
+├── assets/            (Screenshots)
 ├── README.md          (English documentation)
 └── README_FA.md       (Persian documentation)
 ```
