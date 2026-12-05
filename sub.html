@@ -295,6 +295,69 @@
             border-radius: 4px;
         }
 
+        /* ===== warn (expiry / low traffic) ===== */
+        .warn {
+            display: none;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            background: rgba(239, 68, 68, .1);
+            border: 1px solid rgba(239, 68, 68, .28);
+            border-radius: var(--r-md);
+        }
+
+        .warn.show {
+            display: flex;
+        }
+
+        .warn.amber {
+            background: rgba(255, 176, 32, .1);
+            border-color: rgba(255, 176, 32, .28);
+        }
+
+        .warn .wico {
+            color: var(--red);
+            flex-shrink: 0;
+            line-height: 1.4;
+        }
+
+        .warn.amber .wico {
+            color: var(--amber);
+        }
+
+        .warn .wtxt {
+            flex: 1;
+            font-size: .82rem;
+            color: #f0c8c8;
+            min-width: 0;
+        }
+
+        .warn.amber .wtxt {
+            color: #d9d4c4;
+        }
+
+        .warn .wtxt b {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .warn.amber .wtxt b {
+            color: var(--amber);
+        }
+
+        body.light .warn {
+            background: rgba(239, 68, 68, .1);
+        }
+
+        body.light .warn .wtxt {
+            color: #7a2e2e;
+        }
+
+        body.light .warn.amber .wtxt {
+            color: #6b5618;
+        }
+
         /* ===== hero (donut + status) ===== */
         .hero {
             padding: 22px 20px;
@@ -592,20 +655,67 @@
             transform: scale(1.02);
         }
 
+        .subrow {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 13px;
+            grid-template-columns: 1fr;
+            align-items: stretch;
+        }
+
+        @media (min-width: 520px) {
+            .subrow {
+                grid-template-columns: 1fr auto;
+                align-items: center;
+            }
+        }
+
         .suburl {
             display: flex;
             align-items: center;
             gap: 9px;
             padding: 11px 13px;
-            margin-bottom: 13px;
             background: rgba(255, 107, 0, .07);
             border: 1px solid rgba(255, 107, 0, .22);
             border-radius: 12px;
             transition: background 0.25s;
+            min-width: 0;
         }
 
         .suburl:hover {
             background: rgba(255, 107, 0, .12);
+        }
+
+        .qr-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            justify-self: center;
+        }
+
+        .qr-box canvas {
+            display: block;
+            width: 124px;
+            height: 124px;
+            border-radius: 4px;
+        }
+
+        .qr-box .qr-hint {
+            font-size: .68rem;
+            font-weight: 600;
+            color: #6b5f52;
+            text-align: center;
+        }
+
+        body.light .qr-box {
+            background: #fff;
+            border-color: rgba(255, 107, 0, .2);
         }
 
         .suburl .tag {
@@ -936,8 +1046,8 @@
 
         .app-card {
             display: flex;
-            align-items: center;
-            gap: 12px;
+            flex-direction: column;
+            gap: 10px;
             padding: 12px;
             background: rgba(255, 255, 255, .025);
             border: 1px solid var(--border);
@@ -949,6 +1059,18 @@
             background: var(--surface-2);
             border-color: var(--border-strong);
             transform: translateY(-2px);
+        }
+
+        .app-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
         .app-icon {
@@ -989,7 +1111,7 @@
             text-overflow: ellipsis;
         }
 
-        .app-get {
+        .app-get, .app-add, .app-guide {
             flex-shrink: 0;
             display: inline-flex;
             align-items: center;
@@ -1003,19 +1125,123 @@
             background: var(--surface);
             color: var(--text);
             text-decoration: none;
+            cursor: pointer;
             transition: .2s;
         }
 
-        .app-get:hover {
+        .app-get:hover, .app-add:hover, .app-guide:hover {
             background: var(--grad);
             border-color: transparent;
             color: #fff;
             transform: scale(1.04);
         }
 
-        .app-get svg {
+        .app-add {
+            background: rgba(255, 107, 0, .14);
+            border-color: rgba(255, 140, 0, .35);
+            color: var(--orange-2);
+        }
+
+        .app-get svg, .app-add svg, .app-guide svg {
             width: 12px;
             height: 12px;
+        }
+
+        /* ===== guide modal ===== */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 220;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(0, 0, 0, .55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-card {
+            width: min(420px, 100%);
+            background: var(--bg-1);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--r-lg);
+            padding: 20px 18px 16px;
+            box-shadow: var(--shadow);
+            max-height: min(80vh, 560px);
+            overflow: auto;
+        }
+
+        body.light .modal-card {
+            background: #fff;
+        }
+
+        .modal-card .mtop {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .modal-card h3 {
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .modal-card .mclose {
+            background: none;
+            border: none;
+            color: var(--faint);
+            cursor: pointer;
+            font-size: 1.2rem;
+            line-height: 1;
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+
+        .modal-card .mclose:hover {
+            color: var(--text);
+            background: rgba(255,255,255,.06);
+        }
+
+        .guide-steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .guide-steps li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: .84rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .guide-steps .num {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: .72rem;
+            font-weight: 800;
+            color: #fff;
+            background: var(--grad);
+        }
+
+        .guide-steps .gtxt {
+            padding-top: 2px;
+            color: var(--text);
         }
 
         /* ===== footer ===== */
@@ -1134,9 +1360,12 @@
         .sbtn:focus-visible,
         .icp:focus-visible,
         .app-get:focus-visible,
+        .app-add:focus-visible,
+        .app-guide:focus-visible,
         .os-select-btn:focus-visible,
         .os-option:focus-visible,
         .nclose:focus-visible,
+        .mclose:focus-visible,
         .foot a:focus-visible {
             outline: 2px solid var(--orange-2);
             outline-offset: 2px;
@@ -1289,6 +1518,14 @@
         <button class="nclose" id="noticeClose" aria-label="بستن" data-i18n-aria="notice_close_aria">✕</button>
     </div>
 
+    <!-- WARN: expiry / low traffic -->
+    <div class="warn" id="warnBanner" role="alert">
+        <span class="wico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div class="wtxt"><b id="warnTitle"></b> <span id="warnBody"></span></div>
+    </div>
+
     <!-- HERO: usage donut + status -->
     <section class="hero glass">
         <div class="donut">
@@ -1360,12 +1597,18 @@
             </div>
         </div>
 
-        <div class="suburl">
-            <span class="tag">SUB</span>
-            <span class="u mono" id="subUrlText">{{ .subUrl }}</span>
-            <button class="icp" id="copySubBtn" title="کپی لینک اشتراک" aria-label="کپی لینک اشتراک" data-i18n-title="copy_sub_link" data-i18n-aria="copy_sub_link" data-link="{{ .subUrl }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-copy"/></svg>
-            </button>
+        <div class="subrow">
+            <div class="suburl">
+                <span class="tag">SUB</span>
+                <span class="u mono" id="subUrlText">{{ .subUrl }}</span>
+                <button class="icp" id="copySubBtn" title="کپی لینک اشتراک" aria-label="کپی لینک اشتراک" data-i18n-title="copy_sub_link" data-i18n-aria="copy_sub_link" data-link="{{ .subUrl }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-copy"/></svg>
+                </button>
+            </div>
+            <div class="qr-box" id="qrBox">
+                <canvas id="qrCanvas" width="124" height="124" aria-label="QR"></canvas>
+                <span class="qr-hint fa-text" data-i18n="qr_hint">اسکن برای افزودن ساب</span>
+            </div>
         </div>
 
         <div class="clist" id="clist">
@@ -1423,6 +1666,18 @@
     </div>
 </div>
 
+<!-- GUIDE MODAL -->
+<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+        <div class="mtop">
+            <h3 class="fa-text" id="guideTitle">راهنما</h3>
+            <button class="mclose" id="guideClose" type="button" aria-label="بستن">✕</button>
+        </div>
+        <ol class="guide-steps" id="guideSteps"></ol>
+        <button class="sbtn primary" id="guideDone" type="button" style="width:100%;justify-content:center" data-i18n="guide_got_it">متوجه شدم</button>
+    </div>
+</div>
+
 <script>
     (function () {
         "use strict";
@@ -1445,11 +1700,25 @@
                 lang_toggle_aria: "تغییر زبان", theme_toggle: "تغییر تم", reload: "بارگذاری مجدد",
                 notice_close_aria: "بستن", copy_all_aria: "کپی همه‌ی کانفیگ‌ها", copy_sub_link: "کپی لینک اشتراک",
                 apps_title: "برنامه‌های کلاینت", apps_sub: "سیستم‌عامل خودت رو انتخاب کن و یک کلاینت نصب کن",
-                get_app: "دریافت",
+                get_app: "دریافت", add_to_app: "افزودن", guide: "راهنما",
+                qr_hint: "اسکن برای افزودن ساب",
+                warn_expired_title: "اشتراک منقضی شده",
+                warn_expired_body: "حساب شما به دلیل پایان تاریخ اشتراک غیرفعال است.",
+                warn_days_title: "انقضا نزدیک است",
+                warn_days_body: "فقط {n} روز تا پایان اشتراک باقی مانده.",
+                warn_traffic_title: "حجم رو به اتمام",
+                warn_traffic_body: "{n}٪ از حجم مصرف شده؛ به‌زودی حجم تمام می‌شود.",
+                warn_inactive_title: "سرویس غیرفعال",
+                warn_inactive_body: "حساب شما غیرفعال است.",
+                guide_title: "نصب {app}",
+                guide_step1: "برنامه {app} را دانلود و نصب کنید.",
+                guide_step2: "لینک اشتراک را از این صفحه کپی کنید، یا روی «افزودن» بزنید تا خودکار وارد برنامه شود.",
+                guide_step3: "در برنامه سرور را انتخاب کرده و وصل شوید.",
+                guide_got_it: "متوجه شدم",
                 app_v2rayng_desc: "کلاینت اندروید VMess / VLess / Trojan",
                 app_singbox_desc: "کلاینت رسمی هسته‌ی sing-box",
                 app_v2box_desc: "کلاینت سبک Vmess / Vless / Trojan",
-                app_happ_desc: "کلاینت چندسکویی VLESS / VMess / Trojan",
+                app_happ_desc: "کلاینت چندسکویی · اندروید از گیت‌هاب (حذف از گوگل‌پلی)",
                 app_throne_desc: "کلاینت دسکتاپ مبتنی بر sing-box (جانشین NekoRay)"
             },
             en: {
@@ -1468,11 +1737,25 @@
                 lang_toggle_aria: "Switch language", theme_toggle: "Toggle theme", reload: "Reload",
                 notice_close_aria: "Close", copy_all_aria: "Copy all configs", copy_sub_link: "Copy subscription link",
                 apps_title: "Client Apps", apps_sub: "Pick your platform and install a client to get started",
-                get_app: "Get it",
+                get_app: "Get it", add_to_app: "Add", guide: "Guide",
+                qr_hint: "Scan to add subscription",
+                warn_expired_title: "Subscription expired",
+                warn_expired_body: "Your account is inactive because the subscription period has ended.",
+                warn_days_title: "Expiring soon",
+                warn_days_body: "Only {n} day(s) left on your subscription.",
+                warn_traffic_title: "Low traffic remaining",
+                warn_traffic_body: "{n}% of your traffic is used — it will run out soon.",
+                warn_inactive_title: "Service inactive",
+                warn_inactive_body: "Your account is inactive.",
+                guide_title: "Install {app}",
+                guide_step1: "Download and install {app}.",
+                guide_step2: "Copy the subscription link from this page, or tap Add to import it automatically.",
+                guide_step3: "Pick a server in the app and connect.",
+                guide_got_it: "Got it",
                 app_v2rayng_desc: "Android client for VMess / VLess / Trojan",
                 app_singbox_desc: "Official sing-box core client",
                 app_v2box_desc: "Lightweight VMess / VLess / Trojan client",
-                app_happ_desc: "Cross-platform client for VLESS / VMess / Trojan",
+                app_happ_desc: "Cross-platform client · Android APK from GitHub (removed from Play Store)",
                 app_throne_desc: "Desktop client powered by sing-box (successor to NekoRay)"
             }
         };
@@ -1690,6 +1973,139 @@
             });
 
             buildConfigs();
+            updateWarn();
+            renderQR();
+        }
+
+        /* ---------- warn banner ---------- */
+        function fillTpl(str, map) {
+            return String(str || "").replace(/\{(\w+)\}/g, function (_, k) {
+                return map[k] != null ? map[k] : "";
+            });
+        }
+
+        function updateWarn() {
+            var banner = document.getElementById("warnBanner");
+            var titleEl = document.getElementById("warnTitle");
+            var bodyEl = document.getElementById("warnBody");
+            if (!banner) return;
+
+            var daysLeft = null;
+            if (raw.expire) {
+                daysLeft = Math.ceil((raw.expire * 1000 - Date.now()) / 86400000);
+            }
+
+            var kind = null;
+            var n = "";
+            if (!raw.enabled) {
+                kind = "inactive";
+            } else if (daysLeft !== null && daysLeft < 0) {
+                kind = "expired";
+            } else if (daysLeft !== null && daysLeft <= 3) {
+                kind = "days";
+                n = digits(daysLeft);
+            } else if (!unlimited && pctUsed >= 90) {
+                kind = "traffic";
+                n = digits(pctUsed);
+            }
+
+            if (!kind) {
+                banner.classList.remove("show", "amber");
+                return;
+            }
+
+            banner.classList.add("show");
+            banner.classList.toggle("amber", kind === "days" || kind === "traffic");
+            titleEl.textContent = T("warn_" + kind + "_title");
+            bodyEl.textContent = fillTpl(T("warn_" + kind + "_body"), {n: n});
+        }
+
+        /* ---------- QR code ---------- */
+        var subUrl = "{{ .subUrl }}";
+        var qrReady = false;
+
+        function ensureQRLib(cb) {
+            if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+                cb(true);
+                return;
+            }
+            if (ensureQRLib._loading) {
+                ensureQRLib._queue.push(cb);
+                return;
+            }
+            ensureQRLib._loading = true;
+            ensureQRLib._queue = [cb];
+            var s = document.createElement("script");
+            s.src = "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js";
+            s.onload = function () {
+                ensureQRLib._loading = false;
+                ensureQRLib._queue.forEach(function (fn) { fn(true); });
+                ensureQRLib._queue = [];
+            };
+            s.onerror = function () {
+                ensureQRLib._loading = false;
+                ensureQRLib._queue.forEach(function (fn) { fn(false); });
+                ensureQRLib._queue = [];
+            };
+            document.head.appendChild(s);
+        }
+
+        function renderQR() {
+            var box = document.getElementById("qrBox");
+            var canvas = document.getElementById("qrCanvas");
+            if (!box || !canvas || !subUrl) {
+                if (box) box.style.display = "none";
+                return;
+            }
+            ensureQRLib(function (ok) {
+                if (!ok || !window.QRCode) {
+                    box.style.display = "none";
+                    return;
+                }
+                box.style.display = "";
+                window.QRCode.toCanvas(canvas, subUrl, {
+                    width: 124,
+                    margin: 1,
+                    color: {dark: "#201a14", light: "#ffffff"}
+                }, function () {
+                    qrReady = true;
+                });
+            });
+        }
+
+        /* ---------- deep links ---------- */
+        function happDeepLink(url) {
+            try {
+                return "happ://add/" + btoa(unescape(encodeURIComponent(url || "")));
+            } catch (e) {
+                return "happ://add/" + btoa(url || "");
+            }
+        }
+
+        function buildDeepLink(kind, url) {
+            if (!kind || !url) return null;
+            if (kind === "happ") return happDeepLink(url);
+            if (kind === "v2box") return "v2box://install-sub?url=" + encodeURIComponent(url) + "&name=NetRon";
+            if (kind === "v2rayng") return "v2rayng://install-sub/?url=" + encodeURIComponent(url);
+            if (kind === "singbox") return "sing-box://import-remote-profile?url=" + encodeURIComponent(url) + "#NetRon";
+            return null;
+        }
+
+        /* ---------- guide modal ---------- */
+        function openGuide(appName) {
+            var modal = document.getElementById("guideModal");
+            var title = document.getElementById("guideTitle");
+            var steps = document.getElementById("guideSteps");
+            title.textContent = fillTpl(T("guide_title"), {app: appName});
+            steps.innerHTML = [1, 2, 3].map(function (i) {
+                return '<li><span class="num">' + digits(i) + '</span><span class="gtxt fa-text">' +
+                    esc(fillTpl(T("guide_step" + i), {app: appName})) + "</span></li>";
+            }).join("");
+            modal.classList.add("show");
+        }
+
+        function closeGuide() {
+            document.getElementById("guideModal").classList.remove("show");
         }
 
         /* ---------- copy helpers ---------- */
@@ -1786,29 +2202,29 @@
            per platform, kept in one place so adding/editing an app is a single edit. */
         var APPS = {
             android: [
-                {name: "v2rayNG", badge: "V2", grad: "linear-gradient(135deg,#FF6B00,#FF8C00)", desc: "app_v2rayng_desc", href: "https://play.google.com/store/apps/details?id=com.v2ray.ang"},
-                {name: "Happ", badge: "HP", grad: "linear-gradient(135deg,#FFB020,#FF6B00)", desc: "app_happ_desc", href: "https://play.google.com/store/apps/details?id=com.happproxy"},
-                {name: "Sing-box", badge: "SB", grad: "linear-gradient(135deg,#FF8C00,#FFC069)", desc: "app_singbox_desc", href: "https://play.google.com/store/apps/details?id=io.nekohasekai.sfa"}
+                {name: "v2rayNG", badge: "V2", grad: "linear-gradient(135deg,#FF6B00,#FF8C00)", desc: "app_v2rayng_desc", href: "https://github.com/2dust/v2rayNG/releases/latest", deepLink: "v2rayng"},
+                {name: "Happ", badge: "HP", grad: "linear-gradient(135deg,#FFB020,#FF6B00)", desc: "app_happ_desc", href: "https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk", deepLink: "happ"},
+                {name: "Sing-box", badge: "SB", grad: "linear-gradient(135deg,#FF8C00,#FFC069)", desc: "app_singbox_desc", href: "https://play.google.com/store/apps/details?id=io.nekohasekai.sfa", deepLink: "singbox"}
             ],
             ios: [
-                {name: "V2Box", badge: "VB", grad: "linear-gradient(135deg,#FF4D00,#FF8C00)", desc: "app_v2box_desc", href: "https://apps.apple.com/app/v2box-v2ray-client/id6446814690"},
-                {name: "Happ", badge: "HP", grad: "linear-gradient(135deg,#FFB020,#FF6B00)", desc: "app_happ_desc", href: "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215"},
-                {name: "Sing-box", badge: "SB", grad: "linear-gradient(135deg,#FF8C00,#FFC069)", desc: "app_singbox_desc", href: "https://apps.apple.com/us/app/sing-box-vt/id6673731168"}
+                {name: "V2Box", badge: "VB", grad: "linear-gradient(135deg,#FF4D00,#FF8C00)", desc: "app_v2box_desc", href: "https://apps.apple.com/app/v2box-v2ray-client/id6446814690", deepLink: "v2box"},
+                {name: "Happ", badge: "HP", grad: "linear-gradient(135deg,#FFB020,#FF6B00)", desc: "app_happ_desc", href: "https://apps.apple.com/app/happ-proxy-utility/id6504287215", deepLink: "happ"},
+                {name: "Sing-box", badge: "SB", grad: "linear-gradient(135deg,#FF8C00,#FFC069)", desc: "app_singbox_desc", href: "https://apps.apple.com/app/sing-box-vt/id6673731168", deepLink: "singbox"}
             ],
             macos: [
-                {name: "V2Box", badge: "VB", grad: "linear-gradient(135deg,#FF4D00,#FF8C00)", desc: "app_v2box_desc", href: "https://apps.apple.com/app/v2box-v2ray-client/id6446814690"},
+                {name: "V2Box", badge: "VB", grad: "linear-gradient(135deg,#FF4D00,#FF8C00)", desc: "app_v2box_desc", href: "https://apps.apple.com/app/v2box-v2ray-client/id6446814690", deepLink: "v2box"},
                 {name: "Throne", badge: "TH", grad: "linear-gradient(135deg,#E85D00,#FF8C00)", desc: "app_throne_desc", href: "https://github.com/throneproj/Throne/releases/latest"},
-                {name: "Happ", badge: "HP", grad: "linear-gradient(135deg,#FFB020,#FF6B00)", desc: "app_happ_desc", href: "https://github.com/Happ-proxy/happ-desktop/releases/latest"},
-                {name: "Sing-box", badge: "SB", grad: "linear-gradient(135deg,#FF8C00,#FFC069)", desc: "app_singbox_desc", href: "https://apps.apple.com/us/app/sing-box-vt/id6673731168"}
+                {name: "Happ", badge: "HP", grad: "linear-gradient(135deg,#FFB020,#FF6B00)", desc: "app_happ_desc", href: "https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.macOS.universal.dmg", deepLink: "happ"},
+                {name: "Sing-box", badge: "SB", grad: "linear-gradient(135deg,#FF8C00,#FFC069)", desc: "app_singbox_desc", href: "https://apps.apple.com/app/sing-box-vt/id6673731168", deepLink: "singbox"}
             ],
             windows: [
                 {name: "Throne", badge: "TH", grad: "linear-gradient(135deg,#E85D00,#FF8C00)", desc: "app_throne_desc", href: "https://github.com/throneproj/Throne/releases/latest"},
-                {name: "Happ", badge: "HP", grad: "linear-gradient(135deg,#FFB020,#FF6B00)", desc: "app_happ_desc", href: "https://github.com/Happ-proxy/happ-desktop/releases/latest"},
+                {name: "Happ", badge: "HP", grad: "linear-gradient(135deg,#FFB020,#FF6B00)", desc: "app_happ_desc", href: "https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.x64.exe", deepLink: "happ"},
                 {name: "Sing-box", badge: "SB", grad: "linear-gradient(135deg,#FF8C00,#FFC069)", desc: "app_singbox_desc", href: "https://github.com/SagerNet/sing-box/releases/latest"}
             ],
             linux: [
                 {name: "Throne", badge: "TH", grad: "linear-gradient(135deg,#E85D00,#FF8C00)", desc: "app_throne_desc", href: "https://github.com/throneproj/Throne/releases/latest"},
-                {name: "Happ", badge: "HP", grad: "linear-gradient(135deg,#FFB020,#FF6B00)", desc: "app_happ_desc", href: "https://github.com/Happ-proxy/happ-desktop/releases/latest"},
+                {name: "Happ", badge: "HP", grad: "linear-gradient(135deg,#FFB020,#FF6B00)", desc: "app_happ_desc", href: "https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.linux.x64.deb", deepLink: "happ"},
                 {name: "Sing-box", badge: "SB", grad: "linear-gradient(135deg,#FF8C00,#FFC069)", desc: "app_singbox_desc", href: "https://github.com/SagerNet/sing-box/releases/latest"}
             ]
         };
@@ -1824,16 +2240,32 @@
                 var grid = document.getElementById("grid-" + os);
                 if (!grid) return;
                 grid.innerHTML = APPS[os].map(function (app) {
-                    return '<div class="app-card">' +
-                        '<div class="app-icon" style="background:' + app.grad + '">' + esc(app.badge) + '</div>' +
-                        '<div class="app-info">' +
-                            '<div class="an">' + esc(app.name) + '</div>' +
-                            '<div class="ad fa-text" data-i18n="' + app.desc + '">' + esc(T(app.desc)) + '</div>' +
-                        '</div>' +
+                    var addHref = buildDeepLink(app.deepLink, subUrl);
+                    var actions =
                         '<a class="app-get" href="' + esc(app.href) + '" target="_blank" rel="noopener noreferrer" data-app-name="' + esc(app.name) + '" aria-label="' + esc(T("get_app") + " " + app.name) + '">' +
                             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-arrow-down"/></svg>' +
                             '<span data-i18n="get_app">' + esc(T("get_app")) + '</span>' +
-                        '</a>' +
+                        '</a>';
+                    if (addHref) {
+                        actions +=
+                            '<a class="app-add" href="' + esc(addHref) + '" data-app-name="' + esc(app.name) + '" aria-label="' + esc(T("add_to_app") + " " + app.name) + '">' +
+                                '<span data-i18n="add_to_app">' + esc(T("add_to_app")) + '</span>' +
+                            '</a>';
+                    }
+                    actions +=
+                        '<button type="button" class="app-guide" data-app-name="' + esc(app.name) + '" aria-label="' + esc(T("guide") + " " + app.name) + '">' +
+                            '<span data-i18n="guide">' + esc(T("guide")) + '</span>' +
+                        '</button>';
+
+                    return '<div class="app-card">' +
+                        '<div class="app-top">' +
+                            '<div class="app-icon" style="background:' + app.grad + '">' + esc(app.badge) + '</div>' +
+                            '<div class="app-info">' +
+                                '<div class="an">' + esc(app.name) + '</div>' +
+                                '<div class="ad fa-text" data-i18n="' + app.desc + '">' + esc(T(app.desc)) + '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="app-actions">' + actions + '</div>' +
                     '</div>';
                 }).join("");
             });
@@ -1862,8 +2294,11 @@
             return null;
         }
 
+        var currentOs = "windows";
+
         function selectOS(os) {
             if (!osLabels[os]) return;
+            currentOs = os;
             document.querySelectorAll(".os-option").forEach(function (o) {
                 var active = o.getAttribute("data-os") === os;
                 o.classList.toggle("active", active);
@@ -1900,7 +2335,21 @@
             if (e.key === "Escape") {
                 osSelect.classList.remove("open");
                 osSelectBtn.setAttribute("aria-expanded", "false");
+                closeGuide();
             }
+        });
+
+        document.querySelectorAll(".app-grid").forEach(function (grid) {
+            grid.addEventListener("click", function (e) {
+                var guideBtn = e.target.closest(".app-guide");
+                if (!guideBtn) return;
+                openGuide(guideBtn.getAttribute("data-app-name") || "");
+            });
+        });
+        document.getElementById("guideClose").addEventListener("click", closeGuide);
+        document.getElementById("guideDone").addEventListener("click", closeGuide);
+        document.getElementById("guideModal").addEventListener("click", function (e) {
+            if (e.target === this) closeGuide();
         });
 
         // Build the OS menu + app grids from data, then pre-select the detected
@@ -1935,6 +2384,8 @@
             document.documentElement.dir = (lang === "fa") ? "rtl" : "ltr";
             document.body.classList.toggle("en-mode", lang === "en");
             this.textContent = (lang === "fa") ? "FA" : "EN";
+            renderApps();
+            selectOS(currentOs);
             render();
         });
         document.getElementById("themeBtn").addEventListener("click", function () {
